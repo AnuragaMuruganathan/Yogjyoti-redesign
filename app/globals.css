@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* Desktop windows too short to fit the closing view in full */
+@custom-variant short (@media (min-width: 1280px) and (max-height: 700px));
+
+@theme {
+  /* Theme: natural, calm, earthy */
+  --color-sand: #f8f6f1;
+  --color-beige: #ebe0d6;
+  --color-sage: #a7b89a;
+  --color-sage-wash: #e9ebe1;
+  --color-olive: #6b8f6b;
+  --color-terracotta: #b66b4d;
+  --color-gold: #d4a574;
+  /* Deeper tones of olive and terracotta that pass 4.5:1 for text and filled buttons */
+  --color-forest: #4e6e4e;
+  --color-forest-deep: #3e5a3e;
+  --color-clay: #9c5538;
+  --color-ink: #2b2a26;
+  --color-muted: #625d54;
+  --color-line: rgb(43 42 38 / 0.12);
+
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-caveat), cursive;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  /* Floating header: 12px offset + 60px bar */
+  --nav-h: 72px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --section-pad: clamp(48px, 7svh, 88px);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-h) + 8px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-sand);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+body[data-locked] {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-forest);
+  color: #fff;
+}
+
+/* In the base layer so utilities (e.g. a card ringing its stretched link) can override */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: #fff;
+  }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section {
+    padding-block: var(--section-pad);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 0.7rem 1.35rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      background-color 200ms var(--ease-soft),
+      color 200ms var(--ease-soft),
+      border-color 200ms var(--ease-soft),
+      transform 200ms var(--ease-soft);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    background: var(--color-forest);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-forest-deep);
+  }
+
+  .btn-outline {
+    border: 1px solid rgb(43 42 38 / 0.22);
+    color: var(--color-ink);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-forest);
+    color: var(--color-forest);
+    background: rgb(255 255 255 / 0.6);
+  }
+
+  /* Outline button for photography */
+  .btn-glass {
+    border: 1px solid rgb(255 255 255 / 0.6);
+    background: rgb(255 255 255 / 0.08);
+    color: #fff;
+    backdrop-filter: blur(6px);
+  }
+
+  .btn-glass:hover {
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  .heading-section {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.45rem + 2.1vw, 3.25rem);
+    line-height: 1.1;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Hero entrance: CSS rather than JS so above-the-fold copy never waits on hydration */
+  .rise {
+    animation: rise 0.9s var(--ease-soft) both;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

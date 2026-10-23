@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+# Full-size originals; run `npm run images` locally to regenerate public/images
+raw
+audit
+audit-report.html
